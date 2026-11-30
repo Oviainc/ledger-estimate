@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="520" viewBox="0 0 1060 520">
+<rect width="1060" height="520" fill="#000000"/>
+<text x="40" y="58" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#ffffff">Ledger &amp; Estimates</text>
+<text x="40" y="88" font-family="Arial,sans-serif" font-size="15" fill="#cccccc">English · Français · Español — local-first, no account</text>
+<rect x="40" y="115" width="470" height="360" rx="14" fill="#ffffff"/>
+<text x="65" y="155" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#111111">New estimate</text>
+<g font-family="Arial,sans-serif" font-size="14" fill="#111111">
+<rect x="65" y="175" width="420" height="34" rx="8" fill="#ffffff" stroke="#dcdcdc"/><text x="78" y="197">Client — Studio Example</text>
+<rect x="65" y="220" width="200" height="34" rx="8" fill="#ffffff" stroke="#dcdcdc"/><text x="78" y="242">Qty 2 × 100.00</text>
+<rect x="275" y="220" width="210" height="34" rx="8" fill="#ffffff" stroke="#dcdcdc"/><text x="288" y="242">Tax — your rate, per line</text>
+<rect x="65" y="265" width="420" height="34" rx="8" fill="#ffffff" stroke="#dcdcdc"/><text x="78" y="287">Subtotal · Tax · Total, live</text>
+<rect x="65" y="320" width="180" height="40" rx="999" fill="#000000"/><text x="155" y="345" text-anchor="middle" fill="#ffffff" font-weight="700">Save estimate</text>
+<text x="65" y="405" font-size="13" fill="#666666">Accepted? Convert to an invoice in one click —</text>
+<text x="65" y="427" font-size="13" fill="#666666">same lines, no retyping.</text>
+</g>
+<rect x="550" y="115" width="470" height="360" rx="14" fill="#ffffff"/>
+<text x="575" y="155" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#111111">Profit &amp; loss</text>
+<g font-family="Arial,sans-serif" font-size="14" fill="#111111">
+<rect x="575" y="175" width="420" height="34" rx="8" fill="#eeeeee"/><text x="588" y="197">Income — by account</text>
+<rect x="575" y="220" width="420" height="34" rx="8" fill="#eeeeee"/><text x="588" y="242">Expenses — by account</text>
+<rect x="575" y="265" width="420" height="34" rx="8" fill="#ffffff" stroke="#111111" stroke-width="2"/><text x="588" y="287" font-weight="700">Profit — for the period you pick</text>
+<text x="575" y="340" font-size="13" fill="#666666">Tax collected vs tax paid sits beside it,</text>
+<text x="575" y="362" font-size="13" fill="#666666">in your base currency, from your own rates.</text>
+</g>
+</svg>
