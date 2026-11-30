@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="260" viewBox="0 0 1060 260">
+<rect width="1060" height="260" fill="#f4f4f4"/>
+<text x="530" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111111">Estimate → Invoice → Ledger → Reports</text>
+<g font-family="Arial,sans-serif" font-size="16" fill="#111111">
+<g><rect x="30" y="80" width="220" height="110" rx="14" fill="#ffffff" stroke="#111111" stroke-width="2"/><text x="140" y="125" text-anchor="middle" font-weight="700">1. Estimate</text><text x="140" y="152" text-anchor="middle" font-size="13" fill="#666666">Lines, your own taxes,</text><text x="140" y="170" text-anchor="middle" font-size="13" fill="#666666">your currency</text></g>
+<text x="265" y="140" font-size="26">→</text>
+<g><rect x="295" y="80" width="220" height="110" rx="14" fill="#ffffff" stroke="#111111" stroke-width="2"/><text x="405" y="125" text-anchor="middle" font-weight="700">2. Invoice</text><text x="405" y="152" text-anchor="middle" font-size="13" fill="#666666">One click when the</text><text x="405" y="170" text-anchor="middle" font-size="13" fill="#666666">estimate is accepted</text></g>
+<text x="530" y="140" font-size="26">→</text>
+<g><rect x="560" y="80" width="220" height="110" rx="14" fill="#ffffff" stroke="#111111" stroke-width="2"/><text x="670" y="125" text-anchor="middle" font-weight="700">3. Ledger</text><text x="670" y="152" text-anchor="middle" font-size="13" fill="#666666">Money in and out,</text><text x="670" y="170" text-anchor="middle" font-size="13" fill="#666666">posted as it happens</text></g>
+<text x="795" y="140" font-size="26">→</text>
+<g><rect x="825" y="80" width="205" height="110" rx="14" fill="#111111"/><text x="927" y="125" text-anchor="middle" font-weight="700" fill="#ffffff">4. Reports</text><text x="927" y="152" text-anchor="middle" font-size="13" fill="#cccccc">Profit and loss, and</text><text x="927" y="170" text-anchor="middle" font-size="13" fill="#cccccc">tax collected vs paid</text></g>
+</g>
+</svg>
