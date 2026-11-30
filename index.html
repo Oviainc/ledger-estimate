@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger &amp; Estimates — Trilingual accounting and estimating kit for small businesses</title>
+<meta name="description" content="We built a local-first, trilingual accounting and estimating kit for small businesses: estimates that convert to invoices in one click, a simple ledger, and profit-and-loss and tax summaries. No account, no subscription, your data stays in your browser.">
+<style>
+:root{--ink:#111111;--bg:#f4f4f4;--card:#ffffff;--line:#dcdcdc;--muted:#666666;--soft:#eeeeee;--dark:#000000}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--dark);color:#fff;padding:28px 20px}header .wrap,main{max-width:1060px;margin:0 auto}
+h1{margin:0 0 6px;font-size:30px;letter-spacing:-.02em}header p{margin:0;opacity:.85;max-width:720px;line-height:1.5}
+.langbar{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.langbar button,.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:600;font:inherit}
+.langbar button.active{background:#fff;color:#000;border-color:#fff;outline:2px solid #fff;outline-offset:2px}
+main{padding:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:18px}.card h3{margin:16px 0 8px;font-size:15px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px;color:#333}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:64px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.btn.primary{background:#000;color:#fff;border-color:#000}.btn.small{padding:6px 10px;font-size:13px}.btn.danger{color:#000;text-decoration:underline}.btn[disabled]{opacity:.4;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--soft);border-radius:12px;padding:14px}.stat b{font-size:22px;display:block}.stat span{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--soft);color:#333;border:1px solid var(--line)}
+.badge.dark{background:#000;color:#fff;border-color:#000}.badge.mid{background:#666;color:#fff;border-color:#666}
+.small{font-size:13px;color:var(--muted);line-height:1.5}.heroimg{width:100%;border:1px solid var(--line);border-radius:14px;background:#fff}
+.linerow{display:grid;grid-template-columns:3fr 1fr 1fr 1.4fr 1fr auto;gap:8px;align-items:end;margin-bottom:8px}
+.linerow .amt{font-weight:700;text-align:right;padding:10px 0}
+@media(max-width:820px){.linerow{grid-template-columns:1fr 1fr}}
+.totals{margin-top:10px;font-size:15px}.totals div{display:flex;justify-content:space-between;max-width:420px;padding:2px 0}.totals .grand{font-weight:800;border-top:2px solid #000;margin-top:4px;padding-top:6px}
+footer{max-width:1060px;margin:0 auto;padding:10px 20px 34px;color:var(--muted);font-size:13px;line-height:1.6}
+#print-area{display:none}
+@media print{header,main,footer{display:none!important}#print-area{display:block;padding:24px;font-size:14px;line-height:1.55}#print-area table{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1 id="t-title">Ledger &amp; Estimates</h1>
+<p id="t-sub">We help small businesses price the work with clear estimates, turn accepted estimates into invoices in one click, and keep the books in the same place — in English, French, or Spanish. Local-first: no account, and your data stays in your browser.</p>
+<div class="langbar" role="group" aria-label="Language">
+<button data-lang="en" class="active">English</button><button data-lang="fr">Français</button><button data-lang="es">Español</button>
+</div></div></header>
+<main>
+<img class="heroimg" src="assets/workflow.svg" alt="Workflow: estimate, invoice, ledger, reports">
+
+<section class="card"><h2 id="t-dash">At a glance</h2><div class="stats">
+<div class="stat"><b id="st-inc">0</b><span id="t-inc">Income (all time)</span></div>
+<div class="stat"><b id="st-exp">0</b><span id="t-exp">Expenses (all time)</span></div>
+<div class="stat"><b id="st-prof">0</b><span id="t-prof">Profit</span></div>
+<div class="stat"><b id="st-tax">0</b><span id="t-taxnet">Tax balance owed</span></div>
+<div class="stat"><b id="st-inv">0</b><span id="t-openinv">Open invoices</span></div>
+<div class="stat"><b id="st-est">0</b><span id="t-openest">Open estimates</span></div></div>
+<p class="small" id="t-local">Everything is stored only on this device (browser local storage), in your base currency where a total mixes currencies. Export a backup regularly.</p>
+<div class="actions no-print"><button class="btn small" id="btn-export2">Export backup (JSON)</button><label class="btn small" style="cursor:pointer">Import backup<input type="file" id="file-import2" accept=".json" hidden></label></div>
+</section>
+
+<section class="card"><h2 id="t-estlist">Estimates</h2><div id="est-list"><p class="small">No estimates yet.</p></div></section>
+
+<section class="card"><h2 id="t-ested">New estimate</h2>
+<div class="row"><div><label id="l-eclient">Client</label><select id="ed-client"></select></div>
+<div><label id="l-eclientname">Client name (or type a new one)</label><input id="ed-clientname" placeholder="Client Example"></div></div>
+<div class="row3"><div><label id="l-edoclang">Document language</label><select id="ed-lang"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select></div>
+<div><label id="l-edate">Date</label><input id="ed-date" type="date"></div>
+<div><label id="l-evalid">Valid until</label><input id="ed-valid" type="date"></div></div>
+<div class="row"><div><label id="l-ecur">Currency</label><select id="ed-cur"></select></div>
+<div><label id="l-edoctax">Document tax (applies to lines set to “Document tax”)</label><select id="ed-doctax"></select></div></div>
+<h3 id="t-lines">Lines</h3><div id="ed-lines"></div>
+<div class="actions"><button class="btn small" id="btn-add-line">+ Add line</button></div>
+<div class="totals" id="ed-totals"></div>
+<label id="l-enotes">Notes on the document</label><textarea id="ed-notes" placeholder="Scope, timing, or terms the client should read"></textarea>
+<div class="actions no-print"><button class="btn primary" id="btn-save-est">Save estimate</button><button class="btn" id="btn-new-est">Start a new one</button></div>
+</section>
+
+<section class="card"><h2 id="t-invlist">Invoices</h2><div id="inv-list"><p class="small">No invoices yet.</p></div>
+<p class="small" id="t-invnote">An invoice is born here when an accepted estimate is converted. Post it to the ledger when the money is agreed, and mark it paid when it lands.</p></section>
+
+<section class="card"><h2 id="t-led">Ledger</h2>
+<div class="row3"><div><label id="l-ndate">Date</label><input id="en-date" type="date"></div>
+<div><label id="l-ndir">Direction</label><select id="en-dir"><option value="in">Money in</option><option value="out">Money out</option></select></div>
+<div><label id="l-nacc">Account</label><select id="en-acc"></select></div></div>
+<div class="row3"><div><label id="l-namt">Amount</label><input id="en-amt" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div><label id="l-ncur">Currency</label><select id="en-cur"></select></div>
+<div><label id="l-ntaxamt">Tax portion included</label><input id="en-taxamt" type="number" min="0" step="0.01" placeholder="0.00"></div></div>
+<div class="row"><div><label id="l-ntax">Tax on this entry</label><select id="en-tax"></select></div>
+<div><label id="l-nreceipt">Receipt reference</label><input id="en-receipt" placeholder="Receipt no., file name, or link"></div></div>
+<label id="l-nnote">Note</label><input id="en-note" placeholder="What this entry is for">
+<div class="actions"><button class="btn primary" id="btn-add-entry">Add entry</button></div>
+<h3 id="t-entries">Entries</h3><div id="entry-list"><p class="small">No entries yet.</p></div>
+</section>
+
+<section class="card"><h2 id="t-rec">Recurring entries</h2>
+<div class="row3"><div><label id="l-rdate">First / next date</label><input id="rc-date" type="date"></div>
+<div><label id="l-rdir">Direction</label><select id="rc-dir"><option value="in">Money in</option><option value="out">Money out</option></select></div>
+<div><label id="l-racc">Account</label><select id="rc-acc"></select></div></div>
+<div class="row3"><div><label id="l-ramt">Amount</label><input id="rc-amt" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div><label id="l-rcur">Currency</label><select id="rc-cur"></select></div>
+<div><label id="l-rfreq">Frequency</label><select id="rc-freq"><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div></div>
+<label id="l-rnote">Note</label><input id="rc-note" placeholder="Rent, retainer, subscription…">
+<div class="actions"><button class="btn" id="btn-add-rec">Add recurring entry</button><button class="btn primary" id="btn-post-due">Post due entries</button></div>
+<div id="rec-list" style="margin-top:12px"><p class="small">No recurring entries yet.</p></div>
+</section>
+
+<section class="card"><h2 id="t-rep">Reports</h2>
+<div class="row"><div><label id="l-pfrom">From</label><input id="rep-from" type="date"></div>
+<div><label id="l-pto">To</label><input id="rep-to" type="date"></div></div>
+<div class="actions"><button class="btn small" id="btn-rep">Update reports</button></div>
+<h3 id="t-pl">Profit &amp; loss</h3><div id="pl-view"><p class="small">No entries in this period.</p></div>
+<h3 id="t-taxrep">Tax collected vs tax paid</h3><div id="tax-view"><p class="small">No tax recorded in this period.</p></div>
+<h3 id="t-bal">Account balances (all time)</h3><div id="bal-view"><p class="small">No entries yet.</p></div>
+</section>
+
+<div class="grid">
+<section class="card"><h2 id="t-biz">Your business</h2>
+<label id="l-bname">Business name</label><input id="biz-name" placeholder="Studio Example">
+<label id="l-bemail">Email</label><input id="biz-email" type="email" placeholder="hello@example.com">
+<label id="l-bnote">Note printed on documents</label><textarea id="biz-note" placeholder="Payment details or a short line for clients"></textarea>
+<label id="l-bbase">Base currency (totals are read in this currency)</label><select id="biz-base"></select>
+</section>
+<section class="card"><h2 id="t-settings">Taxes, rates &amp; accounts</h2>
+<h3 id="t-taxes">Your taxes</h3><div id="tax-list"></div>
+<div class="row"><div><label id="l-tname">Tax name</label><input id="tx-name" placeholder="e.g. Sales tax"></div>
+<div><label id="l-trate">Rate %</label><input id="tx-rate" type="number" min="0" step="0.01" placeholder="0"></div></div>
+<div class="actions"><button class="btn small" id="btn-add-tax">Add tax</button></div>
+<h3 id="t-rates">Currency rates</h3><p class="small" id="t-ratehint">One row per currency: how much of your base currency one unit is worth. Totals that mix currencies are converted with these rates.</p><div id="rate-list"></div>
+<h3 id="t-accounts">Chart of accounts</h3><div id="acc-list"></div>
+<div class="row"><div><label id="l-aname">Account name</label><input id="ac-name" placeholder="e.g. Equipment"></div>
+<div><label id="l-akind">Kind</label><select id="ac-kind"><option value="income">Income</option><option value="expense">Expense</option><option value="asset">Asset</option><option value="liability">Liability</option><option value="equity">Equity</option></select></div></div>
+<div class="actions"><button class="btn small" id="btn-add-acc">Add account</button></div>
+</section>
+</div>
+
+<section class="card"><h2 id="t-clients">Clients</h2>
+<div class="row"><div><label id="l-cname">Client name</label><input id="cl-name" placeholder="Client Example"></div>
+<div><label id="l-cemail">Client email</label><input id="cl-email" type="email" placeholder="client@example.com"></div></div>
+<div class="actions"><button class="btn small" id="btn-add-client">Save client</button></div>
+<div id="client-list" style="margin-top:10px"></div>
+</section>
+
+<section class="card"><h2 id="t-data">Backup &amp; export</h2>
+<p class="small" id="t-datanote">The backup holds everything: estimates, invoices, entries, recurring entries, clients, taxes, rates, and accounts. The ledger CSV opens in any spreadsheet; the documents CSV lists every estimate and invoice.</p>
+<div class="actions no-print"><button class="btn small" id="btn-csv-ledger">Export ledger (CSV)</button><button class="btn small" id="btn-csv-docs">Export documents (CSV)</button><button class="btn small" id="btn-export">Export backup (JSON)</button><label class="btn small" style="cursor:pointer">Import backup<input type="file" id="file-import" accept=".json" hidden></label></div>
+</section>
+
+<section class="card"><h2 id="t-about">About this kit</h2>
+<p class="small" id="t-abouttext">We built Ledger &amp; Estimates as the free front door to the bookkeeping side of our managed operations. The estimates, the ledger, and the reports live here, in your browser, at no cost — and the records stay yours. When the books outgrow the time you have for them, our managed operations take the same rhythm over: entries posted as they happen, taxes tallied through the year, and a profit-and-loss summary on your desk every month, built from the records you already keep here. The kit stays free either way; the service is simply there when the work is better handed over.</p>
+</section>
+</main>
+<footer><p id="t-foot">We built this kit so small teams can price the work clearly and see the month clearly — what came in, what went out, and what the tax line holds — without a subscription standing in the way.</p></footer>
+<div id="print-area"></div>
+<script>
+const $=id=>document.getElementById(id);
+const CURS=['USD','EUR','GBP','MXN','CHF','AUD'];
+const KINDS=['income','expense','asset','liability','equity'];
+let uidc=Date.now()%100000;
+const uid=()=> 'x'+(++uidc)+Math.random().toString(36).slice(2,7);
+const today=()=>new Date().toISOString().slice(0,10);
+const r2=n=>Math.round((+n||0)*100)/100;
+const fmtN=n=>(+n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt=(n,c)=>fmtN(n)+' '+c;
+
+const DEF_ACCOUNTS=[
+ {name:'Sales revenue',kind:'income'},{name:'Other income',kind:'income'},
+ {name:'Materials & supplies',kind:'expense'},{name:'Rent & premises',kind:'expense'},
+ {name:'Software & subscriptions',kind:'expense'},{name:'Travel & transport',kind:'expense'},
+ {name:'Marketing',kind:'expense'},{name:'Professional fees',kind:'expense'},
+ {name:'Utilities',kind:'expense'},{name:'Other expense',kind:'expense'},
+ {name:'Bank account',kind:'asset'},{name:'Cash',kind:'asset'},
+ {name:'Credit card',kind:'liability'},{name:'Taxes payable',kind:'liability'},
+ {name:'Owner equity',kind:'equity'}];
+function defState(){const rates={};CURS.forEach(c=>rates[c]=1);return{biz:{name:'',email:'',note:''},base:'USD',rates,
+ taxes:[],accounts:DEF_ACCOUNTS.map(a=>({id:uid(),name:a.name,kind:a.kind})),clients:[],estimates:[],invoices:[],entries:[],recurring:[],seq:{est:1001,inv:1001}}}
+let S;
+try{S=JSON.parse(localStorage.getItem('le-state'))||defState()}catch(e){S=defState()}
+if(!S.accounts||!S.accounts.length)S=defState();
+const save=()=>localStorage.setItem('le-state',JSON.stringify(S));
+const taxById=id=>S.taxes.find(t=>t.id===id);
+const accById=id=>S.accounts.find(a=>a.id===id);
+const toBase=(amt,cur)=>r2((+amt||0)*((S.rates&&S.rates[cur])||1));
+
+/* ---------- document maths ---------- */
+function lineTaxRate(line,docTaxId){if(line.tax==='none')return{rate:0,name:''};if(line.tax&&line.tax!=='doc'){const t=taxById(line.tax);if(t)return{rate:+t.rate||0,name:t.name}}const d=docTaxId?taxById(docTaxId):null;return d?{rate:+d.rate||0,name:d.name}:{rate:0,name:''}}
+function calcDoc(doc){let sub=0,taxTotal=0;const groups={};(doc.lines||[]).forEach(l=>{const net=r2((+l.qty||0)*(+l.rate||0));const tr=lineTaxRate(l,doc.docTaxId);const tx=r2(net*tr.rate/100);sub=r2(sub+net);taxTotal=r2(taxTotal+tx);const key=tr.name||'';if(!groups[key])groups[key]={name:key,net:0,tax:0};groups[key].net=r2(groups[key].net+net);groups[key].tax=r2(groups[key].tax+tx)});return{sub,tax:taxTotal,total:r2(sub+taxTotal),groups:Object.values(groups)}}
+
+/* ---------- i18n ---------- */
+let lang='en';
+const UI={
+en:{title:'Ledger & Estimates',sub:'We help small businesses price the work with clear estimates, turn accepted estimates into invoices in one click, and keep the books in the same place — in English, French, or Spanish. Local-first: no account, and your data stays in your browser.',dash:'At a glance',inc:'Income (all time)',exp:'Expenses (all time)',prof:'Profit',taxnet:'Tax balance owed',openinv:'Open invoices',openest:'Open estimates',local:'Everything is stored only on this device (browser local storage), in your base currency where a total mixes currencies. Export a backup regularly.',estlist:'Estimates',ested:'New estimate',eclient:'Client',eclientname:'Client name (or type a new one)',edoclang:'Document language',edate:'Date',evalid:'Valid until',ecur:'Currency',edoctax:'Document tax (applies to lines set to “Document tax”)',lines:'Lines',addline:'+ Add line',enotes:'Notes on the document',saveest:'Save estimate',newest:'Start a new one',invlist:'Invoices',invnote:'An invoice is born here when an accepted estimate is converted. Post it to the ledger when the money is agreed, and mark it paid when it lands.',led:'Ledger',ndate:'Date',ndir:'Direction',nin:'Money in',nout:'Money out',nacc:'Account',namt:'Amount',ncur:'Currency',ntaxamt:'Tax portion included',ntax:'Tax on this entry',nreceipt:'Receipt reference',nnote:'Note',addentry:'Add entry',entries:'Entries',rec:'Recurring entries',rdate:'First / next date',rfreq:'Frequency',weekly:'Weekly',monthly:'Monthly',addrec:'Add recurring entry',postdue:'Post due entries',rep:'Reports',pfrom:'From',pto:'To',updaterep:'Update reports',pl:'Profit & loss',taxrep:'Tax collected vs tax paid',bal:'Account balances (all time)',biz:'Your business',bname:'Business name',bemail:'Email',bnote:'Note printed on documents',bbase:'Base currency (totals are read in this currency)',settings:'Taxes, rates & accounts',taxes:'Your taxes',tname:'Tax name',trate:'Rate %',addtax:'Add tax',rates:'Currency rates',ratehint:'One row per currency: how much of your base currency one unit is worth. Totals that mix currencies are converted with these rates.',accounts:'Chart of accounts',aname:'Account name',akind:'Kind',addacc:'Add account',clients:'Clients',cname:'Client name',cemail:'Client email',addclient:'Save client',data:'Backup & export',datanote:'The backup holds everything: estimates, invoices, entries, recurring entries, clients, taxes, rates, and accounts. The ledger CSV opens in any spreadsheet; the documents CSV lists every estimate and invoice.',csvledger:'Export ledger (CSV)',csvdocs:'Export documents (CSV)',expjson:'Export backup (JSON)',about:'About this kit',foot:'We built this kit so small teams can price the work clearly and see the month clearly — what came in, what went out, and what the tax line holds — without a subscription standing in the way.',desc:'Description',qty:'Qty',rate:'Rate',amount:'Amount',subtotal:'Subtotal',taxtotal:'Tax',total:'Total',status:'Status',actions:'Actions',client:'Client',number:'Number',draft:'Draft',sent:'Sent',accepted:'Accepted',declined:'Declined',open:'Open',paid:'Paid',marksent:'Mark sent',accept:'Accept',decline:'Decline',convert:'Convert to invoice',print:'Print / PDF',del:'Delete',markpaid:'Mark paid',markopen:'Mark open',postledger:'Post to ledger',posted:'Posted',noest:'No estimates yet.',noinv:'No invoices yet.',noentries:'No entries yet.',norec:'No recurring entries yet.',noperiod:'No entries in this period.',notaxperiod:'No tax recorded in this period.',nobales:'No entries yet.',collected:'Collected',paidc:'Paid',net:'Net',plinc:'Income',plexp:'Expenses',plprof:'Profit',kindincome:'Income',kindexpense:'Expense',kindasset:'Asset',kindliability:'Liability',kindequity:'Equity',doctax:'Document tax',notax:'No tax',next:'Next',fromest:'From estimate',date:'Date',direction:'Direction',account:'Account',note:'Note',receipt:'Receipt',baseamt:'In base currency',saveclientfirst:'Save the client in the Clients section, or type the name here.'},
+fr:{title:'Livre et devis',sub:'Nous aidons les petites entreprises à chiffrer leurs travaux avec des devis clairs, à transformer un devis accepté en facture en un clic et à tenir leurs comptes au même endroit — en français, en anglais ou en espagnol. Local d’abord : aucun compte, et vos données restent dans votre navigateur.',dash:'En un coup d’œil',inc:'Revenus (total)',exp:'Dépenses (total)',prof:'Bénéfice',taxnet:'Solde de taxe dû',openinv:'Factures ouvertes',openest:'Devis ouverts',local:'Tout est stocké uniquement sur cet appareil (stockage local du navigateur), dans votre devise de base lorsqu’un total mélange plusieurs devises. Exportez une sauvegarde régulièrement.',estlist:'Devis',ested:'Nouveau devis',eclient:'Client',eclientname:'Nom du client (ou saisissez-en un nouveau)',edoclang:'Langue du document',edate:'Date',evalid:'Valable jusqu’au',ecur:'Devise',edoctax:'Taxe du document (s’applique aux lignes réglées sur « Taxe du document »)',lines:'Lignes',addline:'+ Ajouter une ligne',enotes:'Notes sur le document',saveest:'Enregistrer le devis',newest:'En commencer un nouveau',invlist:'Factures',invnote:'Une facture naît ici lorsqu’un devis accepté est converti. Inscrivez-la au livre lorsque le montant est convenu, et marquez-la payée lorsque l’argent arrive.',led:'Grand livre',ndate:'Date',ndir:'Sens',nin:'Entrée d’argent',nout:'Sortie d’argent',nacc:'Compte',namt:'Montant',ncur:'Devise',ntaxamt:'Part de taxe incluse',ntax:'Taxe sur cette écriture',nreceipt:'Référence du reçu',nnote:'Note',addentry:'Ajouter l’écriture',entries:'Écritures',rec:'Écritures récurrentes',rdate:'Première date / prochaine',rfreq:'Fréquence',weekly:'Hebdomadaire',monthly:'Mensuelle',addrec:'Ajouter l’écriture récurrente',postdue:'Comptabiliser les écritures dues',rep:'Rapports',pfrom:'Du',pto:'Au',updaterep:'Mettre à jour les rapports',pl:'Profits et pertes',taxrep:'Taxe perçue et taxe payée',bal:'Soldes des comptes (total)',biz:'Votre entreprise',bname:'Nom de l’entreprise',bemail:'Courriel',bnote:'Note imprimée sur les documents',bbase:'Devise de base (les totaux se lisent dans cette devise)',settings:'Taxes, taux et comptes',taxes:'Vos taxes',tname:'Nom de la taxe',trate:'Taux %',addtax:'Ajouter la taxe',rates:'Taux de change',ratehint:'Une ligne par devise : la valeur d’une unité dans votre devise de base. Les totaux qui mélangent les devises sont convertis avec ces taux.',accounts:'Plan comptable',aname:'Nom du compte',akind:'Type',addacc:'Ajouter le compte',clients:'Clients',cname:'Nom du client',cemail:'Courriel du client',addclient:'Enregistrer le client',data:'Sauvegarde et export',datanote:'La sauvegarde contient tout : devis, factures, écritures, écritures récurrentes, clients, taxes, taux et comptes. Le CSV du livre s’ouvre dans tout tableur ; le CSV des documents liste chaque devis et chaque facture.',csvledger:'Exporter le livre (CSV)',csvdocs:'Exporter les documents (CSV)',expjson:'Exporter la sauvegarde (JSON)',about:'À propos de cet outil',foot:'Nous avons conçu cet outil pour que les petites équipes chiffrent leurs travaux clairement et voient leur mois clairement — ce qui est entré, ce qui est sorti, et ce que la ligne de taxe contient — sans abonnement qui se mette en travers.',desc:'Description',qty:'Qté',rate:'Tarif',amount:'Montant',subtotal:'Sous-total',taxtotal:'Taxe',total:'Total',status:'Statut',actions:'Actions',client:'Client',number:'Numéro',draft:'Brouillon',sent:'Envoyé',accepted:'Accepté',declined:'Refusé',open:'Ouverte',paid:'Payée',marksent:'Marquer envoyé',accept:'Accepter',decline:'Refuser',convert:'Convertir en facture',print:'Imprimer / PDF',del:'Supprimer',markpaid:'Marquer payée',markopen:'Marquer ouverte',postledger:'Inscrire au livre',posted:'Inscrite',noest:'Aucun devis pour le moment.',noinv:'Aucune facture pour le moment.',noentries:'Aucune écriture pour le moment.',norec:'Aucune écriture récurrente pour le moment.',noperiod:'Aucune écriture dans cette période.',notaxperiod:'Aucune taxe enregistrée dans cette période.',nobales:'Aucune écriture pour le moment.',collected:'Perçue',paidc:'Payée',net:'Net',plinc:'Revenus',plexp:'Dépenses',plprof:'Bénéfice',kindincome:'Revenu',kindexpense:'Dépense',kindasset:'Actif',kindliability:'Passif',kindequity:'Capitaux propres',doctax:'Taxe du document',notax:'Aucune taxe',next:'Prochaine',fromest:'Du devis',date:'Date',direction:'Sens',account:'Compte',note:'Note',receipt:'Reçu',baseamt:'En devise de base',saveclientfirst:'Enregistrez le client dans la section Clients, ou saisissez son nom ici.'},
+es:{title:'Libro y presupuestos',sub:'Ayudamos a las pequeñas empresas a cotizar el trabajo con presupuestos claros, a convertir un presupuesto aceptado en factura con un clic y a llevar las cuentas en el mismo lugar — en español, inglés o francés. Local ante todo: sin cuenta, y sus datos quedan en su navegador.',dash:'De un vistazo',inc:'Ingresos (total)',exp:'Gastos (total)',prof:'Beneficio',taxnet:'Saldo de impuestos por pagar',openinv:'Facturas abiertas',openest:'Presupuestos abiertos',local:'Todo se guarda solo en este dispositivo (almacenamiento local del navegador), en su moneda base cuando un total mezcla monedas. Exporte una copia de seguridad con regularidad.',estlist:'Presupuestos',ested:'Nuevo presupuesto',eclient:'Cliente',eclientname:'Nombre del cliente (o escriba uno nuevo)',edoclang:'Idioma del documento',edate:'Fecha',evalid:'Válido hasta',ecur:'Moneda',edoctax:'Impuesto del documento (se aplica a las líneas marcadas «Impuesto del documento»)',lines:'Líneas',addline:'+ Añadir línea',enotes:'Notas en el documento',saveest:'Guardar presupuesto',newest:'Empezar uno nuevo',invlist:'Facturas',invnote:'Una factura nace aquí cuando se convierte un presupuesto aceptado. Regístrela en el libro cuando el importe esté acordado, y márquela pagada cuando llegue el dinero.',led:'Libro mayor',ndate:'Fecha',ndir:'Movimiento',nin:'Entrada de dinero',nout:'Salida de dinero',nacc:'Cuenta',namt:'Importe',ncur:'Moneda',ntaxamt:'Parte de impuesto incluida',ntax:'Impuesto de este asiento',nreceipt:'Referencia del recibo',nnote:'Nota',addentry:'Añadir asiento',entries:'Asientos',rec:'Asientos recurrentes',rdate:'Primera fecha / próxima',rfreq:'Frecuencia',weekly:'Semanal',monthly:'Mensual',addrec:'Añadir asiento recurrente',postdue:'Registrar los asientos vencidos',rep:'Informes',pfrom:'Desde',pto:'Hasta',updaterep:'Actualizar informes',pl:'Pérdidas y ganancias',taxrep:'Impuesto cobrado frente a impuesto pagado',bal:'Saldos de cuentas (total)',biz:'Su negocio',bname:'Nombre del negocio',bemail:'Correo electrónico',bnote:'Nota impresa en los documentos',bbase:'Moneda base (los totales se leen en esta moneda)',settings:'Impuestos, tipos y cuentas',taxes:'Sus impuestos',tname:'Nombre del impuesto',trate:'Tipo %',addtax:'Añadir impuesto',rates:'Tipos de cambio',ratehint:'Una fila por moneda: cuánto vale una unidad en su moneda base. Los totales que mezclan monedas se convierten con estos tipos.',accounts:'Plan de cuentas',aname:'Nombre de la cuenta',akind:'Tipo',addacc:'Añadir cuenta',clients:'Clientes',cname:'Nombre del cliente',cemail:'Correo del cliente',addclient:'Guardar cliente',data:'Copia de seguridad y exportación',datanote:'La copia lo guarda todo: presupuestos, facturas, asientos, asientos recurrentes, clientes, impuestos, tipos y cuentas. El CSV del libro se abre en cualquier hoja de cálculo; el CSV de documentos enumera cada presupuesto y cada factura.',csvledger:'Exportar el libro (CSV)',csvdocs:'Exportar documentos (CSV)',expjson:'Exportar copia (JSON)',about:'Acerca de esta herramienta',foot:'Creamos esta herramienta para que los equipos pequeños coticen el trabajo con claridad y vean el mes con claridad — lo que entró, lo que salió y lo que guarda la línea de impuestos — sin una suscripción de por medio.',desc:'Descripción',qty:'Cant.',rate:'Precio',amount:'Importe',subtotal:'Subtotal',taxtotal:'Impuesto',total:'Total',status:'Estado',actions:'Acciones',client:'Cliente',number:'Número',draft:'Borrador',sent:'Enviado',accepted:'Aceptado',declined:'Rechazado',open:'Abierta',paid:'Pagada',marksent:'Marcar enviado',accept:'Aceptar',decline:'Rechazar',convert:'Convertir en factura',print:'Imprimir / PDF',del:'Eliminar',markpaid:'Marcar pagada',markopen:'Marcar abierta',postledger:'Registrar en el libro',posted:'Registrada',noest:'Aún no hay presupuestos.',noinv:'Aún no hay facturas.',noentries:'Aún no hay asientos.',norec:'Aún no hay asientos recurrentes.',noperiod:'Sin asientos en este período.',notaxperiod:'Sin impuestos registrados en este período.',nobales:'Aún no hay asientos.',collected:'Cobrado',paidc:'Pagado',net:'Neto',plinc:'Ingresos',plexp:'Gastos',plprof:'Beneficio',kindincome:'Ingreso',kindexpense:'Gasto',kindasset:'Activo',kindliability:'Pasivo',kindequity:'Patrimonio',doctax:'Impuesto del documento',notax:'Sin impuesto',next:'Próxima',fromest:'Del presupuesto',date:'Fecha',direction:'Movimiento',account:'Cuenta',note:'Nota',receipt:'Recibo',baseamt:'En moneda base',saveclientfirst:'Guarde el cliente en la sección Clientes, o escriba su nombre aquí.'}};
+const ABOUT={en:'We built Ledger & Estimates as the free front door to the bookkeeping side of our managed operations. The estimates, the ledger, and the reports live here, in your browser, at no cost — and the records stay yours. When the books outgrow the time you have for them, our managed operations take the same rhythm over: entries posted as they happen, taxes tallied through the year, and a profit-and-loss summary on your desk every month, built from the records you already keep here. The kit stays free either way; the service is simply there when the work is better handed over.',
+fr:'Nous avons conçu Livre et devis comme la porte d’entrée gratuite du volet comptable de nos opérations gérées. Les devis, le grand livre et les rapports vivent ici, dans votre navigateur, sans frais — et les registres restent les vôtres. Lorsque les comptes dépassent le temps que vous pouvez leur consacrer, nos opérations gérées reprennent le même rythme : écritures comptabilisées au fil de l’eau, taxes suivies tout au long de l’année, et un résumé des profits et pertes sur votre bureau chaque mois, construit à partir des registres que vous tenez déjà ici. L’outil reste gratuit dans tous les cas ; le service est simplement là lorsque le travail mérite d’être confié.',
+es:'Creamos Libro y presupuestos como la puerta de entrada gratuita al lado contable de nuestras operaciones gestionadas. Los presupuestos, el libro mayor y los informes viven aquí, en su navegador, sin costo — y los registros siguen siendo suyos. Cuando las cuentas superan el tiempo que puede dedicarles, nuestras operaciones gestionadas toman el mismo ritmo: asientos registrados a medida que ocurren, impuestos controlados durante todo el año, y un resumen de pérdidas y ganancias en su escritorio cada mes, construido desde los registros que ya guarda aquí. La herramienta sigue siendo gratuita en cualquier caso; el servicio está simplemente ahí cuando el trabajo merece delegarse.'};
+const WORDS={
+en:{estimate:'Estimate',invoice:'Invoice',from:'From',to:'Bill to',date:'Date',valid:'Valid until',desc:'Description',qty:'Qty',rate:'Rate',amount:'Amount',subtotal:'Subtotal',tax:'Tax',total:'Total',thanks:'Thank you for your business.',status:'Status'},
+fr:{estimate:'Devis',invoice:'Facture',from:'Émetteur',to:'Facturer à',date:'Date',valid:'Valable jusqu’au',desc:'Description',qty:'Qté',rate:'Prix unitaire',amount:'Montant',subtotal:'Sous-total',tax:'Taxe',total:'Total',thanks:'Merci de votre confiance.',status:'Statut'},
+es:{estimate:'Presupuesto',invoice:'Factura',from:'De',to:'Facturar a',date:'Fecha',valid:'Válido hasta',desc:'Descripción',qty:'Cant.',rate:'Precio unitario',amount:'Importe',subtotal:'Subtotal',tax:'Impuesto',total:'Total',thanks:'Gracias por su confianza.',status:'Estado'}};
+const u=()=>UI[lang];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- selects ---------- */
+function curOptions(sel,cur){sel.innerHTML=CURS.map(c=>`<option ${c===cur?'selected':''}>${c}</option>`).join('')}
+function taxOptions(sel,val,allowDocNone){let h='';if(allowDocNone){h+=`<option value="doc">${u().doctax}</option><option value="none">${u().notax}</option>`}else{h+=`<option value="">${u().notax}</option>`}h+=S.taxes.map(t=>`<option value="${t.id}">${esc(t.name)} (${+t.rate}%)</option>`).join('');sel.innerHTML=h;if(val!=null)sel.value=val}
+function accOptions(sel,val){sel.innerHTML=KINDS.map(k=>`<optgroup label="${u()['kind'+k]}">`+S.accounts.filter(a=>a.kind===k).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')+'</optgroup>').join('');if(val)sel.value=val}
+function fillStaticSelects(){curOptions($('ed-cur'),S.base);curOptions($('en-cur'),S.base);curOptions($('rc-cur'),S.base);curOptions($('biz-base'),S.base);
+ taxOptions($('ed-doctax'),'',false);
+ taxOptions($('en-tax'),'',false);accOptions($('en-acc'));accOptions($('rc-acc'));
+ $('ed-client').innerHTML='<option value="">—</option>'+S.clients.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('');
+ $('client-list').innerHTML=S.clients.length?S.clients.map(c=>`<div class="small">${esc(c.name)}${c.email?' · '+esc(c.email):''}</div>`).join(''):''}
+
+/* ---------- aggregates ---------- */
+function entryBase(e){return toBase(e.amount,e.cur)}
+function plCalc(from,to){const inc={},exp={};let ti=0,te=0;S.entries.forEach(e=>{if(from&&e.date<from)return;if(to&&e.date>to)return;const a=accById(e.accId);if(!a)return;const v=entryBase(e);if(a.kind==='income'){const net=e.dir==='in'?v:-v;inc[a.id]=r2((inc[a.id]||0)+net);ti=r2(ti+net)}if(a.kind==='expense'){const net=e.dir==='out'?v:-v;exp[a.id]=r2((exp[a.id]||0)+net);te=r2(te+net)}});return{inc,exp,ti,te,profit:r2(ti-te)}}
+function taxCalc(from,to){const g={};S.entries.forEach(e=>{if(!e.taxName)return;if(from&&e.date<from)return;if(to&&e.date>to)return;const v=toBase(e.taxAmt,e.cur);if(!g[e.taxName])g[e.taxName]={col:0,paid:0};if(e.dir==='in')g[e.taxName].col=r2(g[e.taxName].col+v);else g[e.taxName].paid=r2(g[e.taxName].paid+v)});return g}
+
+/* ---------- dashboard ---------- */
+function renderDash(){const p=plCalc('','');const tg=taxCalc('','');let owed=0;Object.values(tg).forEach(x=>owed=r2(owed+x.col-x.paid));
+ $('st-inc').textContent=fmt(p.ti,S.base);$('st-exp').textContent=fmt(p.te,S.base);$('st-prof').textContent=fmt(p.profit,S.base);
+ $('st-tax').textContent=fmt(owed,S.base);
+ const oi=S.invoices.filter(i=>i.status==='open');$('st-inv').textContent=oi.length+' · '+fmt(r2(oi.reduce((s,i)=>s+toBase(calcDoc(i).total,i.cur),0)),S.base);
+ const oe=S.estimates.filter(e=>e.status==='draft'||e.status==='sent');$('st-est').textContent=oe.length}
+
+/* ---------- estimate editor ---------- */
+let edId=null,edLines=[];
+function addLine(desc,qty,rate,tax){edLines.push({desc:desc||'',qty:qty??1,rate:rate??0,tax:tax||'doc'});renderLines()}
+function renderLines(){const w=$('ed-lines');w.innerHTML='';edLines.forEach((l,i)=>{const row=document.createElement('div');row.className='linerow';
+ row.innerHTML=`<div><label>${u().desc}</label><input data-f="desc" value="${esc(l.desc)}"></div>
+ <div><label>${u().qty}</label><input data-f="qty" type="number" min="0" step="0.01" value="${l.qty}"></div>
+ <div><label>${u().rate}</label><input data-f="rate" type="number" min="0" step="0.01" value="${l.rate}"></div>
+ <div><label>${u().taxtotal}</label><select data-f="tax"></select></div>
+ <div class="amt">${fmtN(r2((+l.qty||0)*(+l.rate||0)))}</div>
+ <button class="btn small danger" data-del="${i}">✕</button>`;
+ const sel=row.querySelector('select');taxOptions(sel,l.tax,true);
+ row.querySelectorAll('input,select').forEach(inp=>inp.addEventListener('input',()=>{const f=inp.dataset.f;edLines[i][f]=f==='desc'||f==='tax'?inp.value:+inp.value;renderTotals()}));
+ row.querySelector('[data-del]').onclick=()=>{edLines.splice(i,1);renderLines()};w.appendChild(row)});renderTotals()}
+function editorDoc(){return{lines:edLines,docTaxId:$('ed-doctax').value||null,cur:$('ed-cur').value}}
+function renderTotals(){const c=calcDoc(editorDoc());$('ed-totals').innerHTML=
+ `<div><span>${u().subtotal}</span><span>${fmt(c.sub,$('ed-cur').value)}</span></div>`+
+ c.groups.filter(g=>g.tax>0).map(g=>`<div><span>${u().taxtotal} — ${esc(g.name)}</span><span>${fmt(g.tax,$('ed-cur').value)}</span></div>`).join('')+
+ `<div class="grand"><span>${u().total}</span><span>${fmt(c.total,$('ed-cur').value)}</span></div>`}
+function resetEditor(){edId=null;edLines=[];$('ed-clientname').value='';$('ed-notes').value='';$('ed-date').value=today();$('ed-valid').value='';$('ed-doctax').value='';addLine('',1,0,'doc')}
+function loadEstimate(e){edId=e.id;edLines=JSON.parse(JSON.stringify(e.lines||[]));$('ed-clientname').value=e.clientName||'';$('ed-lang').value=e.lang||'en';$('ed-date').value=e.date||today();$('ed-valid').value=e.validUntil||'';$('ed-cur').value=e.cur||S.base;$('ed-doctax').value=e.docTaxId||'';$('ed-notes').value=e.notes||'';renderLines();window.scrollTo({top:$('t-ested').offsetTop-20,behavior:'smooth'})}
+
+/* ---------- estimates & invoices lists ---------- */
+function badge(st){const map={draft:'',sent:'mid',accepted:'dark',declined:'',open:'mid',paid:'dark'};return `<span class="badge ${map[st]||''}">${u()[st]||st}</span>`}
+function renderEstimates(){const w=$('est-list');if(!S.estimates.length){w.innerHTML=`<p class="small">${u().noest}</p>`;return}
+ w.innerHTML='<table><tr><th>'+u().number+'</th><th>'+u().client+'</th><th>'+u().date+'</th><th class="num">'+u().total+'</th><th>'+u().status+'</th><th>'+u().actions+'</th></tr>'+
+ S.estimates.map(e=>{const c=calcDoc(e);let acts='';
+  if(e.status==='draft')acts+=`<button class="btn small" data-a="sent" data-id="${e.id}">${u().marksent}</button> `;
+  if(e.status==='draft'||e.status==='sent')acts+=`<button class="btn small" data-a="accepted" data-id="${e.id}">${u().accept}</button> <button class="btn small" data-a="declined" data-id="${e.id}">${u().decline}</button> `;
+  if(e.status==='accepted'&&!e.invoiceId)acts+=`<button class="btn small primary" data-a="convert" data-id="${e.id}">${u().convert}</button> `;
+  if(e.invoiceId)acts+=`<span class="small">→ ${esc(e.invoiceNum||'')}</span> `;
+  acts+=`<button class="btn small" data-a="edit" data-id="${e.id}">✎</button> <button class="btn small" data-a="print" data-id="${e.id}">${u().print}</button> <button class="btn small danger" data-a="del" data-id="${e.id}">${u().del}</button>`;
+  return `<tr><td>${esc(e.num)}</td><td>${esc(e.clientName)}</td><td>${e.date||''}</td><td class="num">${fmt(c.total,e.cur)}</td><td>${badge(e.status)}</td><td>${acts}</td></tr>`}).join('')+'</table>';
+ w.querySelectorAll('button').forEach(b=>b.onclick=()=>estAction(b.dataset.a,b.dataset.id))}
+function estAction(a,id){const e=S.estimates.find(x=>x.id===id);if(!e)return;
+ if(a==='sent'||a==='accepted'||a==='declined'){e.status=a;save();renderAll()}
+ else if(a==='del'){S.estimates=S.estimates.filter(x=>x.id!==id);save();renderAll()}
+ else if(a==='edit'){loadEstimate(e)}
+ else if(a==='print'){printDoc(e,'estimate')}
+ else if(a==='convert'){const inv={id:uid(),num:'I-'+(S.seq.inv++),fromEst:e.num,clientName:e.clientName,lang:e.lang,cur:e.cur,date:today(),status:'open',posted:false,lines:JSON.parse(JSON.stringify(e.lines)),docTaxId:e.docTaxId,notes:e.notes};S.invoices.push(inv);e.invoiceId=inv.id;e.invoiceNum=inv.num;save();renderAll()}}
+function renderInvoices(){const w=$('inv-list');if(!S.invoices.length){w.innerHTML=`<p class="small">${u().noinv}</p>`;return}
+ w.innerHTML='<table><tr><th>'+u().number+'</th><th>'+u().client+'</th><th>'+u().date+'</th><th class="num">'+u().total+'</th><th>'+u().status+'</th><th>'+u().actions+'</th></tr>'+
+ S.invoices.map(v=>{const c=calcDoc(v);let acts='';
+  acts+=v.status==='open'?`<button class="btn small" data-a="paid" data-id="${v.id}">${u().markpaid}</button> `:`<button class="btn small" data-a="open" data-id="${v.id}">${u().markopen}</button> `;
+  acts+=v.posted?`<span class="small">${u().posted}</span> `:`<button class="btn small" data-a="post" data-id="${v.id}">${u().postledger}</button> `;
+  acts+=`<button class="btn small" data-a="print" data-id="${v.id}">${u().print}</button> <button class="btn small danger" data-a="del" data-id="${v.id}">${u().del}</button>`;
+  return `<tr><td>${esc(v.num)}${v.fromEst?` <span class="small">(${u().fromest} ${esc(v.fromEst)})</span>`:''}</td><td>${esc(v.clientName)}</td><td>${v.date||''}</td><td class="num">${fmt(c.total,v.cur)}</td><td>${badge(v.status)}</td><td>${acts}</td></tr>`}).join('')+'</table>';
+ w.querySelectorAll('button').forEach(b=>b.onclick=()=>invAction(b.dataset.a,b.dataset.id))}
+function invAction(a,id){const v=S.invoices.find(x=>x.id===id);if(!v)return;
+ if(a==='paid'||a==='open'){v.status=a;save();renderAll()}
+ else if(a==='del'){S.invoices=S.invoices.filter(x=>x.id!==id);save();renderAll()}
+ else if(a==='print'){printDoc(v,'invoice')}
+ else if(a==='post'){postInvoice(v);save();renderAll()}}
+function postInvoice(v){const c=calcDoc(v);const salesAcc=S.accounts.find(a=>a.kind==='income');
+ c.groups.forEach(g=>{const amt=r2(g.net+g.tax);if(amt===0&&g.tax===0)return;S.entries.push({id:uid(),date:v.date||today(),dir:'in',accId:salesAcc?salesAcc.id:'',amount:amt,cur:v.cur,taxName:g.name||'',taxAmt:g.tax,note:v.num+' — '+v.clientName,receipt:v.num,recId:''})});
+ v.posted=true}
+
+/* ---------- entries & recurring ---------- */
+function renderEntries(){const w=$('entry-list');if(!S.entries.length){w.innerHTML=`<p class="small">${u().noentries}</p>`;return}
+ const rows=[...S.entries].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ w.innerHTML='<table><tr><th>'+u().date+'</th><th>'+u().direction+'</th><th>'+u().account+'</th><th>'+u().note+'</th><th>'+u().receipt+'</th><th class="num">'+u().taxtotal+'</th><th class="num">'+u().amount+'</th><th class="num">'+u().baseamt+'</th><th></th></tr>'+
+ rows.map(e=>{const a=accById(e.accId);return `<tr><td>${e.date||''}</td><td>${e.dir==='in'?u().nin:u().nout}</td><td>${a?esc(a.name):'—'}</td><td>${esc(e.note||'')}</td><td>${esc(e.receipt||'')}</td><td class="num">${e.taxAmt?fmt(e.taxAmt,e.cur):'—'}</td><td class="num">${fmt(e.amount,e.cur)}</td><td class="num">${fmt(entryBase(e),S.base)}</td><td><button class="btn small danger" data-del="${e.id}">${u().del}</button></td></tr>`}).join('')+'</table>';
+ w.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.entries=S.entries.filter(x=>x.id!==b.dataset.del);save();renderAll()})}
+function renderRecurring(){const w=$('rec-list');if(!S.recurring.length){w.innerHTML=`<p class="small">${u().norec}</p>`;return}
+ w.innerHTML='<table><tr><th>'+u().next+'</th><th>'+u().direction+'</th><th>'+u().account+'</th><th>'+u().note+'</th><th class="num">'+u().amount+'</th><th>'+u().rfreq+'</th><th></th></tr>'+
+ S.recurring.map(rc=>{const a=accById(rc.accId);return `<tr><td>${rc.next}</td><td>${rc.dir==='in'?u().nin:u().nout}</td><td>${a?esc(a.name):'—'}</td><td>${esc(rc.note||'')}</td><td class="num">${fmt(rc.amount,rc.cur)}</td><td>${u()[rc.freq]}</td><td><button class="btn small danger" data-del="${rc.id}">${u().del}</button></td></tr>`}).join('')+'</table>';
+ w.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.recurring=S.recurring.filter(x=>x.id!==b.dataset.del);save();renderAll()})}
+function advanceDate(d,freq){const dt=new Date(d+'T00:00:00');if(freq==='weekly')dt.setDate(dt.getDate()+7);else dt.setMonth(dt.getMonth()+1);return dt.toISOString().slice(0,10)}
+function postDue(){const t=today();let n=0;S.recurring.forEach(rc=>{let guard=0;while(rc.next<=t&&guard<240){S.entries.push({id:uid(),date:rc.next,dir:rc.dir,accId:rc.accId,amount:rc.amount,cur:rc.cur,taxName:rc.taxName||'',taxAmt:rc.taxAmt||0,note:rc.note||'',receipt:'',recId:rc.id});rc.next=advanceDate(rc.next,rc.freq);n++;guard++}});if(n)save();renderAll();return n}
+
+/* ---------- reports ---------- */
+function renderReports(){const from=$('rep-from').value,to=$('rep-to').value;const p=plCalc(from,to);
+ const rowA=(id,amt,bold)=>{const a=accById(id);return `<tr${bold?' style="font-weight:700"':''}><td>${a?esc(a.name):''}</td><td class="num">${fmt(amt,S.base)}</td></tr>`};
+ let h='<table>';
+ const incRows=Object.keys(p.inc).filter(id=>p.inc[id]!==0);const expRows=Object.keys(p.exp).filter(id=>p.exp[id]!==0);
+ if(!incRows.length&&!expRows.length)h+=`<tr><td class="small">${u().noperiod}</td></tr>`;
+ h+=incRows.map(id=>rowA(id,p.inc[id])).join('');if(incRows.length)h+=`<tr style="font-weight:700"><td>${u().plinc}</td><td class="num">${fmt(p.ti,S.base)}</td></tr>`;
+ h+=expRows.map(id=>rowA(id,p.exp[id])).join('');if(expRows.length)h+=`<tr style="font-weight:700"><td>${u().plexp}</td><td class="num">${fmt(p.te,S.base)}</td></tr>`;
+ if(incRows.length||expRows.length)h+=`<tr style="font-weight:800;border-top:2px solid #000"><td>${u().plprof}</td><td class="num">${fmt(p.profit,S.base)}</td></tr>`;
+ $('pl-view').innerHTML=h+'</table>';
+ const tg=taxCalc(from,to);const names=Object.keys(tg);
+ $('tax-view').innerHTML=names.length?'<table><tr><th>'+u().taxtotal+'</th><th class="num">'+u().collected+'</th><th class="num">'+u().paidc+'</th><th class="num">'+u().net+'</th></tr>'+names.map(n=>`<tr><td>${esc(n)}</td><td class="num">${fmt(tg[n].col,S.base)}</td><td class="num">${fmt(tg[n].paid,S.base)}</td><td class="num">${fmt(r2(tg[n].col-tg[n].paid),S.base)}</td></tr>`).join('')+'</table>':`<p class="small">${u().notaxperiod}</p>`;
+ const bal={};S.entries.forEach(e=>{if(!accById(e.accId))return;const v=entryBase(e);bal[e.accId]=r2((bal[e.accId]||0)+(e.dir==='in'?v:-v))});
+ const ids=Object.keys(bal);
+ $('bal-view').innerHTML=ids.length?'<table><tr><th>'+u().account+'</th><th>'+u().status+'</th><th class="num">'+u().total+'</th></tr>'+ids.map(id=>{const a=accById(id);return `<tr><td>${esc(a.name)}</td><td>${u()['kind'+a.kind]}</td><td class="num">${fmt(bal[id],S.base)}</td></tr>`}).join('')+'</table>':`<p class="small">${u().nobales}</p>`}
+
+/* ---------- settings renders ---------- */
+function renderSettings(){$('tax-list').innerHTML=S.taxes.length?S.taxes.map(t=>`<div class="small">${esc(t.name)} — ${+t.rate}% <button class="btn small danger" data-deltax="${t.id}">${u().del}</button></div>`).join(''):`<p class="small">${u().notax}</p>`;
+ $('tax-list').querySelectorAll('[data-deltax]').forEach(b=>b.onclick=()=>{S.taxes=S.taxes.filter(t=>t.id!==b.dataset.deltax);save();renderAll()});
+ $('rate-list').innerHTML='<table>'+CURS.map(c=>`<tr><td>${c}${c===S.base?' = 1':''}</td><td>${c===S.base?'—':`<input type="number" step="0.0001" min="0" data-rate="${c}" value="${(S.rates&&S.rates[c])??1}">`}</td></tr>`).join('')+'</table>';
+ $('rate-list').querySelectorAll('[data-rate]').forEach(inp=>inp.addEventListener('input',()=>{S.rates[inp.dataset.rate]=+inp.value||0;save();renderDash();renderEntries();renderReports()}));
+ $('acc-list').innerHTML=KINDS.map(k=>{const list=S.accounts.filter(a=>a.kind===k);if(!list.length)return'';return `<div class="small" style="margin-top:6px"><strong>${u()['kind'+k]}</strong>: `+list.map(a=>{const used=S.entries.some(e=>e.accId===a.id);return `${esc(a.name)}${used?'':` <button class="btn small danger" data-delacc="${a.id}">${u().del}</button>`}`}).join(' · ')+'</div>'}).join('');
+ $('acc-list').querySelectorAll('[data-delacc]').forEach(b=>b.onclick=()=>{S.accounts=S.accounts.filter(a=>a.id!==b.dataset.delacc);save();renderAll()});
+ $('biz-name').value=S.biz.name||'';$('biz-email').value=S.biz.email||'';$('biz-note').value=S.biz.note||'';$('biz-base').value=S.base}
+
+/* ---------- print ---------- */
+function printDoc(doc,kind){const w=WORDS[doc.lang||'en'];const c=calcDoc(doc);
+ const lines=(doc.lines||[]).map(l=>{const net=r2((+l.qty||0)*(+l.rate||0));return `<tr><td>${esc(l.desc)}</td><td class="num">${+l.qty}</td><td class="num">${fmtN(l.rate)}</td><td class="num">${fmtN(net)}</td></tr>`}).join('');
+ $('print-area').innerHTML=`<h1 style="font-size:24px;margin:0 0 4px">${w[kind]} ${esc(doc.num)}</h1>
+ <p>${w.from}: ${esc(S.biz.name||'')} ${S.biz.email?'· '+esc(S.biz.email):''}<br>${w.to}: ${esc(doc.clientName||'')} · ${w.date}: ${doc.date||''}${doc.validUntil?` · ${w.valid}: ${doc.validUntil}`:''} · ${w.status}: ${doc.status}</p>
+ <table><tr><th>${w.desc}</th><th class="num">${w.qty}</th><th class="num">${w.rate}</th><th class="num">${w.amount}</th></tr>${lines}</table>
+ <p style="text-align:right">${w.subtotal}: ${fmt(c.sub,doc.cur)}<br>${c.groups.filter(g=>g.tax>0).map(g=>`${w.tax} — ${esc(g.name)}: ${fmt(g.tax,doc.cur)}`).join('<br>')}${c.tax?'<br>':''}<strong>${w.total}: ${fmt(c.total,doc.cur)}</strong></p>
+ ${doc.notes?`<p>${esc(doc.notes)}</p>`:''}${S.biz.note?`<p>${esc(S.biz.note)}</p>`:''}<p>${w.thanks}</p>`;
+ window.print()}
+
+/* ---------- data in/out ---------- */
+function download(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+const csvEsc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+function exportLedgerCsv(){const head=['date','direction','account','kind','amount','currency','base_amount','base_currency','tax_name','tax_amount','note','receipt'];
+ const rows=S.entries.map(e=>{const a=accById(e.accId);return[e.date,e.dir,a?a.name:'',a?a.kind:'',e.amount,e.cur,entryBase(e),S.base,e.taxName||'',e.taxAmt||0,e.note||'',e.receipt||''].map(csvEsc).join(',')});
+ download('ledger.csv',[head.join(','),...rows].join('\n'),'text/csv')}
+function exportDocsCsv(){const head=['type','number','client','date','status','currency','subtotal','tax','total'];
+ const mk=(type,d)=>[type,d.num,d.clientName,d.date,d.status,d.cur,...(()=>{const c=calcDoc(d);return[c.sub,c.tax,c.total]})()].map(csvEsc).join(',');
+ download('documents.csv',[head.join(','),...S.estimates.map(d=>mk('estimate',d)),...S.invoices.map(d=>mk('invoice',d))].join('\n'),'text/csv')}
+function exportJson(){download('ledger-estimate-backup.json',JSON.stringify(S,null,2),'application/json')}
+function importJson(file){file.text().then(t=>{const j=JSON.parse(t);if(j&&j.accounts&&j.estimates){S=j;save();fillStaticSelects();resetEditor();renderAll()}})}
+
+/* ---------- language ---------- */
+function applyLang(){const x=u();document.documentElement.lang=lang;
+ const map={'t-title':'title','t-sub':'sub','t-dash':'dash','t-inc':'inc','t-exp':'exp','t-prof':'prof','t-taxnet':'taxnet','t-openinv':'openinv','t-openest':'openest','t-local':'local','t-estlist':'estlist','t-ested':'ested','l-eclient':'eclient','l-eclientname':'eclientname','l-edoclang':'edoclang','l-edate':'edate','l-evalid':'evalid','l-ecur':'ecur','l-edoctax':'edoctax','t-lines':'lines','btn-add-line':'addline','l-enotes':'enotes','btn-save-est':'saveest','btn-new-est':'newest','t-invlist':'invlist','t-invnote':'invnote','t-led':'led','l-ndate':'ndate','l-ndir':'ndir','l-nacc':'nacc','l-namt':'namt','l-ncur':'ncur','l-ntaxamt':'ntaxamt','l-ntax':'ntax','l-nreceipt':'nreceipt','l-nnote':'nnote','btn-add-entry':'addentry','t-entries':'entries','t-rec':'rec','l-rdate':'rdate','l-rdir':'ndir','l-racc':'nacc','l-ramt':'namt','l-rcur':'ncur','l-rfreq':'rfreq','btn-add-rec':'addrec','btn-post-due':'postdue','t-rep':'rep','l-pfrom':'pfrom','l-pto':'pto','btn-rep':'updaterep','t-pl':'pl','t-taxrep':'taxrep','t-bal':'bal','t-biz':'biz','l-bname':'bname','l-bemail':'bemail','l-bnote':'bnote','l-bbase':'bbase','t-settings':'settings','t-taxes':'taxes','l-tname':'tname','l-trate':'trate','btn-add-tax':'addtax','t-rates':'rates','t-ratehint':'ratehint','t-accounts':'accounts','l-aname':'aname','l-akind':'akind','btn-add-acc':'addacc','t-clients':'clients','l-cname':'cname','l-cemail':'cemail','btn-add-client':'addclient','t-data':'data','t-datanote':'datanote','btn-csv-ledger':'csvledger','btn-csv-docs':'csvdocs','btn-export':'expjson','btn-export2':'expjson','t-about':'about','t-foot':'foot'};
+ Object.keys(map).forEach(id=>{const el=$(id);if(el)el.textContent=x[map[id]]});
+ $('en-dir').options[0].textContent=x.nin;$('en-dir').options[1].textContent=x.nout;
+ $('rc-dir').options[0].textContent=x.nin;$('rc-dir').options[1].textContent=x.nout;
+ $('rc-freq').options[0].textContent=x.weekly;$('rc-freq').options[1].textContent=x.monthly;
+ $('t-abouttext').textContent=ABOUT[lang];
+ document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang))}
+
+/* ---------- render all & events ---------- */
+function renderAll(){fillStaticSelects();renderDash();renderEstimates();renderInvoices();renderEntries();renderRecurring();renderReports();renderSettings();renderLines()}
+$('ed-client').addEventListener('change',e=>{const c=S.clients[+e.target.value];if(c){$('ed-clientname').value=c.name;$('ed-lang').value=c.lang||'en'}});
+$('ed-cur').addEventListener('change',renderTotals);$('ed-doctax').addEventListener('change',renderTotals);
+$('btn-add-line').onclick=()=>addLine('',1,0,'doc');
+$('btn-new-est').onclick=()=>{resetEditor();renderLines()};
+$('btn-save-est').onclick=()=>{const name=$('ed-clientname').value.trim();if(!name)return;
+ const data={clientName:name,lang:$('ed-lang').value,cur:$('ed-cur').value,date:$('ed-date').value||today(),validUntil:$('ed-valid').value||'',docTaxId:$('ed-doctax').value||null,lines:JSON.parse(JSON.stringify(edLines)),notes:$('ed-notes').value};
+ if(edId){const e=S.estimates.find(x=>x.id===edId);Object.assign(e,data)}
+ else{S.estimates.push(Object.assign({id:uid(),num:'E-'+(S.seq.est++),status:'draft',invoiceId:''},data))}
+ save();resetEditor();renderAll()};
+$('btn-add-entry').onclick=()=>{const amt=+ $('en-amt').value;if(!amt)return;const t=taxById($('en-tax').value);
+ S.entries.push({id:uid(),date:$('en-date').value||today(),dir:$('en-dir').value,accId:$('en-acc').value,amount:amt,cur:$('en-cur').value,taxName:t?t.name:'',taxAmt:+$('en-taxamt').value||0,note:$('en-note').value,receipt:$('en-receipt').value,recId:''});
+ $('en-amt').value='';$('en-taxamt').value='';$('en-note').value='';$('en-receipt').value='';save();renderAll()};
+$('btn-add-rec').onclick=()=>{const amt=+$('rc-amt').value;if(!amt)return;
+ S.recurring.push({id:uid(),next:$('rc-date').value||today(),dir:$('rc-dir').value,accId:$('rc-acc').value,amount:amt,cur:$('rc-cur').value,freq:$('rc-freq').value,taxName:'',taxAmt:0,note:$('rc-note').value});
+ $('rc-amt').value='';$('rc-note').value='';save();renderAll()};
+$('btn-post-due').onclick=()=>postDue();
+$('btn-rep').onclick=()=>renderReports();
+$('btn-add-tax').onclick=()=>{const n=$('tx-name').value.trim();if(!n)return;S.taxes.push({id:uid(),name:n,rate:+$('tx-rate').value||0});$('tx-name').value='';$('tx-rate').value='';save();renderAll()};
+$('btn-add-acc').onclick=()=>{const n=$('ac-name').value.trim();if(!n)return;S.accounts.push({id:uid(),name:n,kind:$('ac-kind').value});$('ac-name').value='';save();renderAll()};
+$('btn-add-client').onclick=()=>{const n=$('cl-name').value.trim();if(!n)return;S.clients.push({id:uid(),name:n,email:$('cl-email').value,lang:lang});$('cl-name').value='';$('cl-email').value='';save();renderAll()};
+['biz-name','biz-email','biz-note'].forEach(id=>{$(id).addEventListener('input',()=>{S.biz={name:$('biz-name').value,email:$('biz-email').value,note:$('biz-note').value};save()})});
+$('biz-base').addEventListener('change',()=>{S.base=$('biz-base').value;if(!S.rates)S.rates={};S.rates[S.base]=1;save();renderAll()});
+$('btn-csv-ledger').onclick=exportLedgerCsv;$('btn-csv-docs').onclick=exportDocsCsv;
+$('btn-export').onclick=exportJson;$('btn-export2').onclick=exportJson;
+$('file-import').onchange=e=>{if(e.target.files[0])importJson(e.target.files[0])};
+$('file-import2').onchange=e=>{if(e.target.files[0])importJson(e.target.files[0])};
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang();renderAll()});
+/* init */
+(function(){const now=new Date();$('rep-from').value=now.toISOString().slice(0,8)+'01';$('rep-to').value=today();$('en-date').value=today();$('rc-date').value=today();resetEditor();applyLang();renderAll()})();
+</script>
+</body></html>
