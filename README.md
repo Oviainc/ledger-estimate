@@ -1,6 +1,6 @@
 # Ledger & Estimates
 
-**A trilingual accounting and estimating kit for small businesses — local-first, no account, no subscription.**
+**A trilingual accounting and estimating kit for small businesses, local-first, no account, no subscription.**
 
 **Live tool:** https://oviainc.github.io/ledger-estimate/
 
@@ -15,15 +15,15 @@ We built this kit for the two jobs every small business runs side by side: prici
 With this tool, we:
 
 - Create an **estimate** for a saved client, with lines priced as quantity × rate, in minutes
-- Apply **our own tax rates** — we define each tax ourselves, by name and rate, and apply it per line or once for the whole document, so the kit works wherever we work and never assumes a jurisdiction
-- Move every estimate through a clear **status flow** — draft, sent, accepted, declined — so the list always shows what is still waiting on an answer
-- Turn an accepted estimate into an **invoice in one click** — same lines, same taxes, no retyping
+- Apply **our own tax rates**, we define each tax ourselves, by name and rate, and apply it per line or once for the whole document, so the kit works wherever we work and never assumes a jurisdiction
+- Move every estimate through a clear **status flow**, draft, sent, accepted, declined, so the list always shows what is still waiting on an answer
+- Turn an accepted estimate into an **invoice in one click**, same lines, same taxes, no retyping
 - **Post an invoice to the ledger** when the money is agreed: one entry per tax group, so the tax portion of every sale is exact on the record from the day it lands
-- Keep a **simple ledger**: money in and money out, dated, against a chart of accounts we can edit — sensible defaults for income, expenses, assets, liabilities, and equity, and room to add our own
+- Keep a **simple ledger**: money in and money out, dated, against a chart of accounts we can edit, sensible defaults for income, expenses, assets, liabilities, and equity, and room to add our own
 - Record the **tax portion inside each entry**, the note that explains it, and a receipt reference, so every line in the ledger can be traced back to its paper
-- Set **recurring entries** — rent, retainers, subscriptions — and post every due occurrence in one click, each landing on its own date
+- Set **recurring entries**, rent, retainers, subscriptions, and post every due occurrence in one click, each landing on its own date
 - See **profit & loss by period**: pick the dates, and income and expenses read out by account, converted into our base currency, with the profit line at the bottom
-- See **tax collected vs tax paid** for the same period, per tax, with the balance still owed — the number the tax line has to answer for
+- See **tax collected vs tax paid** for the same period, per tax, with the balance still owed, the number the tax line has to answer for
 - See **account balances** across the whole chart, all time, in the base currency
 - Work in **several currencies** with a rate table we set ourselves: each document and entry keeps its own currency, and every total that mixes currencies is converted with our rates
 - Print or save any estimate or invoice as a clean PDF from the browser
@@ -31,7 +31,7 @@ With this tool, we:
 
 ## Who we built it for
 
-Freelancers, trades, consultants, studios, and small service teams who quote work and keep their own books — especially teams who work with clients in more than one language and are tired of keeping the quote, the invoice, and the accounts in three different places.
+Freelancers, trades, consultants, studios, and small service teams who quote work and keep their own books, especially teams who work with clients in more than one language and are tired of keeping the quote, the invoice, and the accounts in three different places.
 
 ## Trilingual, properly
 
@@ -40,17 +40,17 @@ The interface switches between **English, Français, and Español**. Each estima
 ## How the moat works
 
 - **Your data accumulates here.** Every client we save, every estimate we send, and every entry we post makes the next month-end faster. That growing, structured history is a switching cost no blank spreadsheet can match.
-- **Language depth is the niche.** Global accounting tools often add languages as a thin translation layer. We wrote the full workflow — interface and documents — in English, French, and Spanish from the start.
-- **The quote and the books share one record.** An estimate that converts in one click, and posts to the ledger grouped by its own taxes, ties the price promised to the money earned — a link separate tools never make.
+- **Language depth is the niche.** Global accounting tools often add languages as a thin translation layer. We wrote the full workflow, interface and documents, in English, French, and Spanish from the start.
+- **The quote and the books share one record.** An estimate that converts in one click, and posts to the ledger grouped by its own taxes, ties the price promised to the money earned, a link separate tools never make.
 - **The tax record compounds.** Every entry carries its tax portion, so the collected-vs-paid picture builds itself through the year instead of being reconstructed at the deadline.
 - **It embeds in the monthly workflow.** Estimating, invoicing, posting, and reading the month are not one-off tasks; they are the rhythm of running the business. A tool that sits in that rhythm stays.
-- **Clients see it.** Every estimate and invoice a client receives came from here — counterparties discover the kit through the documents themselves.
+- **Clients see it.** Every estimate and invoice a client receives came from here, counterparties discover the kit through the documents themselves.
 
 ## Local-first and private
 
 There is no account and no server. Everything is stored only in the browser's local storage on the device where it is used. Nothing is sent anywhere. Export a backup regularly, and import it on another device whenever needed.
 
-Multi-currency (USD, EUR, GBP, MXN, CHF, AUD) with a rate table and tax rates we set ourselves — we define our own numbers, so the kit works wherever we work.
+Multi-currency (USD, EUR, GBP, MXN, CHF, AUD) with a rate table and tax rates we set ourselves, we define our own numbers, so the kit works wherever we work.
 
 ## Use it
 
@@ -58,4 +58,4 @@ Open the tool, add the business details and our own tax rates once, save the fir
 
 ## Licence
 
-MIT — see `LICENSE`.
+MIT, see `LICENSE`.
