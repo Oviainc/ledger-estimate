@@ -18,6 +18,7 @@ With this tool, we:
 - Apply **our own tax rates**, we define each tax ourselves, by name and rate, and apply it per line or once for the whole document, so the kit works wherever we work and never assumes a jurisdiction
 - Move every estimate through a clear **status flow**, draft, sent, accepted, declined, so the list always shows what is still waiting on an answer
 - Turn an accepted estimate into an **invoice in one click**, same lines, same taxes, no retyping
+- Give every invoice a **due date**: a default payment term saved on the business record sets it when an estimate becomes an invoice, and any invoice's date can be set or cleared on its own row, so an invoice is only ever overdue against a date that was actually agreed
 - **Post an invoice to the ledger** when the money is agreed: one entry per tax group, so the tax portion of every sale is exact on the record from the day it lands
 - Keep a **simple ledger**: money in and money out, dated, against a chart of accounts we can edit, sensible defaults for income, expenses, assets, liabilities, and equity, and room to add our own
 - Record the **tax portion inside each entry**, the note that explains it, and a receipt reference, so every line in the ledger can be traced back to its paper
@@ -25,6 +26,7 @@ With this tool, we:
 - See **profit & loss by period**: pick the dates, and income and expenses read out by account, converted into our base currency, with the profit line at the bottom
 - See **tax collected vs tax paid** for the same period, per tax, with the balance still owed, the number the tax line has to answer for
 - See **account balances** across the whole chart, all time, in the base currency
+- See **receivables aging** in the reports: every open invoice placed by its due date, not its invoice date, into not yet due, 1 to 30, 31 to 60, 61 to 90, and over 90 days past due, per currency, with invoices carrying no due date totalled apart, and the dashboard counts the overdue invoices beside the open total
 - Work in **several currencies** with a rate table we set ourselves: each document and entry keeps its own currency, and every total that mixes currencies is converted with our rates
 - Print or save any estimate or invoice as a clean PDF from the browser
 - Export the ledger and the documents as **CSV** for any spreadsheet, and export or import a **JSON backup** of everything
@@ -43,6 +45,7 @@ The interface switches between **English, Français, and Español**. Each estima
 - **Language depth is the niche.** Global accounting tools often add languages as a thin translation layer. We wrote the full workflow, interface and documents, in English, French, and Spanish from the start.
 - **The quote and the books share one record.** An estimate that converts in one click, and posts to the ledger grouped by its own taxes, ties the price promised to the money earned, a link separate tools never make.
 - **The tax record compounds.** Every entry carries its tax portion, so the collected-vs-paid picture builds itself through the year instead of being reconstructed at the deadline.
+- **The due dates compound too.** Every invoice carries the date its money was agreed for, so the aging view reads lateness from the record itself: which client is drifting, and by how much, is visible before the money goes stale, not reconstructed from memory at month-end.
 - **It embeds in the monthly workflow.** Estimating, invoicing, posting, and reading the month are not one-off tasks; they are the rhythm of running the business. A tool that sits in that rhythm stays.
 - **Clients see it.** Every estimate and invoice a client receives came from here, counterparties discover the kit through the documents themselves.
 
