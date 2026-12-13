@@ -38,6 +38,7 @@ With this tool, we:
 - Work in **several currencies** with a rate table we set ourselves: each document and entry keeps its own currency, and every total that mixes currencies is converted with our rates
 - Print or save any estimate or invoice as a clean PDF from the browser
 - Export the ledger and the documents as **CSV** for any spreadsheet, and export or import a **JSON backup** of everything
+- Open the kit for the first time and find a **fictional demo business already loaded**, plainly labelled as demo data, so every view shows real numbers before the first record exists; one click clears it and it never returns
 
 ## Who we built it for
 
@@ -45,7 +46,7 @@ Freelancers, trades, consultants, studios, and small service teams who quote wor
 
 ## Trilingual, properly
 
-The interface switches between **English, Français, and Español**. Each estimate and invoice also carries its own document language: a client who receives French documents gets a French estimate, even if we keep the books in English day to day. The interface and the document wording are written in each language, not passed through word-for-word machine translation.
+The interface carries a **76-language picker**: English is the source, French and Spanish are hand-written in full, and the other languages run through the same translate flow as our site. The documents themselves stay written in **English, Français, and Español**. Each estimate and invoice also carries its own document language: a client who receives French documents gets a French estimate, even if we keep the books in English day to day. The interface and the document wording are written in each language, not passed through word-for-word machine translation.
 
 ## How the moat works
 
