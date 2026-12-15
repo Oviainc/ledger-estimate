@@ -1,6 +1,6 @@
 # Ledger & Estimates
 
-**A trilingual accounting and estimating kit for small businesses, local-first, no account, no subscription.**
+**A local-first accounting and estimating kit for small businesses: documents written in English, French and Spanish, an interface in 76 languages, no account, no subscription.**
 
 **Live tool:** https://oviainc.github.io/ledger-estimate/
 
@@ -44,14 +44,14 @@ With this tool, we:
 
 Freelancers, trades, consultants, studios, and small service teams who quote work and keep their own books, especially teams who work with clients in more than one language and are tired of keeping the quote, the invoice, and the accounts in three different places.
 
-## Trilingual, properly
+## Languages, properly
 
 The interface carries a **76-language picker**: English is the source, French and Spanish are hand-written in full, and the other languages run through the same translate flow as our site. The documents themselves stay written in **English, Français, and Español**. Each estimate and invoice also carries its own document language: a client who receives French documents gets a French estimate, even if we keep the books in English day to day. The interface and the document wording are written in each language, not passed through word-for-word machine translation.
 
 ## How the moat works
 
 - **Your data accumulates here.** Every client we save, every estimate we send, and every entry we post makes the next month-end faster. That growing, structured history is a switching cost no blank spreadsheet can match.
-- **Language depth is the niche.** Global accounting tools often add languages as a thin translation layer. We wrote the full workflow, interface and documents, in English, French, and Spanish from the start.
+- **Language depth is the niche.** Global accounting tools often add languages as a thin translation layer. We wrote the full workflow and the documents in English, French, and Spanish from the start, and the interface carries 76 languages.
 - **The quote and the books share one record.** An estimate that converts in one click, and posts to the ledger grouped by its own taxes, ties the price promised to the money earned, a link separate tools never make.
 - **The tax record compounds.** Every entry carries its tax portion, so the collected-vs-paid picture builds itself through the year instead of being reconstructed at the deadline.
 - **The due dates compound too.** Every invoice carries the date its money was agreed for, so the aging view reads lateness from the record itself: which client is drifting, and by how much, is visible before the money goes stale, not reconstructed from memory at month-end.

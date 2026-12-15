@@ -1,6 +1,6 @@
 # Livre et devis
 
-**Un kit de comptabilité et de devis trilingue pour les petites entreprises, local d'abord, sans compte, sans abonnement.**
+**Un kit de comptabilité et de devis pour les petites entreprises, local d'abord, sans compte, sans abonnement : documents écrits en français, anglais et espagnol, interface en 76 langues.**
 
 **Outil en ligne :** https://oviainc.github.io/ledger-estimate/
 
@@ -44,14 +44,14 @@ Avec cet outil, nous :
 
 Les indépendants, les artisans, les consultants, les studios et les petites équipes de service qui chiffrent leur travail et tiennent leurs propres comptes, surtout les équipes qui travaillent avec des clients dans plus d'une langue et qui en ont assez de garder le devis, la facture et les comptes à trois endroits différents.
 
-## Trilingue, vraiment
+## Les langues, vraiment
 
 L'interface porte un **sélecteur de 76 langues** : l'anglais est la source, le français et l'espagnol sont écrits à la main en entier, et les autres langues passent par le même flux de traduction que notre site. Les documents eux-mêmes restent écrits en **English, Français et Español**. Chaque devis et chaque facture porte aussi sa propre langue de document : un client qui reçoit des documents en français reçoit un devis en français, même si nous tenons les livres en anglais au quotidien. L'interface et le libellé des documents sont écrits dans chaque langue, et non passés par une traduction automatique mot à mot.
 
 ## Comment l'avantage fonctionne
 
 - **Vos données s'accumulent ici.** Chaque client que nous enregistrons, chaque devis que nous envoyons et chaque écriture que nous comptabilisons rend la fin du mois suivant plus rapide. Cet historique croissant et structuré est un coût de changement qu'aucun tableur vierge ne peut égaler.
-- **La profondeur des langues est la niche.** Les outils comptables mondiaux ajoutent souvent les langues comme une mince couche de traduction. Nous avons écrit tout le flux, l'interface et les documents, en anglais, en français et en espagnol dès le départ.
+- **La profondeur des langues est la niche.** Les outils comptables mondiaux ajoutent souvent les langues comme une mince couche de traduction. Nous avons écrit tout le flux et les documents, en anglais, en français et en espagnol dès le départ, et l'interface porte 76 langues.
 - **Le devis et les livres partagent le même dossier.** Un devis qui se convertit en un clic, et se comptabilise au livre groupé par ses propres taxes, relie le prix promis à l'argent gagné, un lien que des outils séparés ne font jamais.
 - **Le dossier de taxe se compose.** Chaque écriture porte sa part de taxe, si bien que le tableau collecté contre payé se construit tout seul au fil de l'année au lieu d'être reconstruit à l'échéance.
 - **Les dates d'échéance se composent aussi.** Chaque facture porte la date à laquelle son argent a été convenu, si bien que la vue d'ancienneté lit le retard dans le dossier lui-même : quel client dérive, et de combien, se voit avant que l'argent ne se fige, et non reconstruit de mémoire en fin de mois.

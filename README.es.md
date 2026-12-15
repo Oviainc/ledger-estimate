@@ -1,6 +1,6 @@
 # Libro y presupuestos
 
-**Un kit trilingüe de contabilidad y presupuestos para pequeñas empresas, local primero, sin cuenta, sin suscripción.**
+**Un kit de contabilidad y presupuestos para pequeñas empresas, local primero, sin cuenta, sin suscripción: documentos escritos en español, inglés y francés, interfaz en 76 idiomas.**
 
 **Herramienta en vivo:** https://oviainc.github.io/ledger-estimate/
 
@@ -44,14 +44,14 @@ Con esta herramienta, nosotros:
 
 Autónomos, oficios, consultores, estudios y pequeños equipos de servicio que cotizan su trabajo y llevan sus propios libros, sobre todo equipos que trabajan con clientes en más de un idioma y están cansados de guardar el presupuesto, la factura y las cuentas en tres lugares distintos.
 
-## Trilingüe, de verdad
+## Idiomas, de verdad
 
 La interfaz lleva un **selector de 76 idiomas**: el inglés es la fuente, el francés y el español están escritos a mano por completo, y los demás idiomas pasan por el mismo flujo de traducción que nuestro sitio. Los documentos mismos siguen escritos en **English, Français y Español**. Cada presupuesto y cada factura lleva también su propio idioma de documento: un cliente que recibe documentos en francés recibe un presupuesto en francés, aunque llevemos los libros en inglés en el día a día. La interfaz y el texto de los documentos están escritos en cada idioma, no pasados por una traducción automática palabra por palabra.
 
 ## Cómo funciona la ventaja
 
 - **Tus datos se acumulan aquí.** Cada cliente que guardamos, cada presupuesto que enviamos y cada asiento que registramos hace el cierre del mes siguiente más rápido. Ese historial creciente y estructurado es un coste de cambio que ninguna hoja de cálculo en blanco puede igualar.
-- **La profundidad de idiomas es el nicho.** Las herramientas contables globales suelen añadir idiomas como una fina capa de traducción. Nosotros escribimos todo el flujo, la interfaz y los documentos, en inglés, francés y español desde el principio.
+- **La profundidad de idiomas es el nicho.** Las herramientas contables globales suelen añadir idiomas como una fina capa de traducción. Nosotros escribimos todo el flujo y los documentos, en inglés, francés y español desde el principio, y la interfaz lleva 76 idiomas.
 - **El presupuesto y los libros comparten un mismo registro.** Un presupuesto que se convierte con un clic, y se registra en el libro agrupado por sus propios impuestos, une el precio prometido con el dinero ganado, un enlace que las herramientas separadas nunca hacen.
 - **El registro de impuestos se compone.** Cada asiento lleva su parte de impuesto, así que el cuadro de cobrado frente a pagado se construye solo durante el año en lugar de reconstruirse en la fecha límite.
 - **Las fechas de vencimiento también se componen.** Cada factura lleva la fecha en que su dinero fue acordado, así que la vista de antigüedad lee el retraso en el propio registro: qué cliente se está desviando, y por cuánto, se ve antes de que el dinero se enfríe, no reconstruido de memoria al cierre del mes.
