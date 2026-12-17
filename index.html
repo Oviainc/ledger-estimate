@@ -172,7 +172,7 @@ footer .foot-tag{font-weight:700;color:var(--ink)}
 </section>
 
 <section class="card"><h2 id="t-data">Backup &amp; export</h2>
-<p class="small" id="t-datanote">The backup holds everything: estimates, invoices, bills owed with their part payments and supplier credits, entries, recurring entries, reconciliations, supplier statement checks, client statement checks, clients, taxes, rates, and accounts. The ledger CSV opens in any spreadsheet; the documents CSV lists every estimate and invoice.</p>
+<p class="small" id="t-datanote">The backup holds everything: estimates, invoices, bills owed with their part payments and supplier credits, entries, recurring entries, reconciliations, supplier statement checks, client statement checks, clients, taxes, rates, and accounts. The ledger CSV opens in any spreadsheet; the documents CSV lists every estimate and invoice. The CSV from Receipt to Sheet imports here as expense entries, one entry per receipt row, at its total with its tax portion kept, in your base currency.</p>
 <div class="actions no-print"><button class="btn small" id="btn-csv-ledger">Export ledger (CSV)</button><button class="btn small" id="btn-csv-docs">Export documents (CSV)</button><button class="btn small" id="btn-export">Export backup (JSON)</button><label class="btn small" style="cursor:pointer">Import backup<input type="file" id="file-import" accept=".json" hidden></label><label class="btn small" style="cursor:pointer"><span id="t-csvimp">Import receipts (CSV)</span><input type="file" id="file-import-csv" accept=".csv,text/csv" hidden></label></div>
 </section>
 
