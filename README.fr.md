@@ -38,7 +38,7 @@ Avec cet outil, nous :
 - Travaillons en **plusieurs devises** avec un tableau de taux que nous fixons nous-mêmes : chaque document et chaque écriture garde sa propre devise, et chaque total qui mélange les devises est converti avec nos taux
 - Imprimons ou enregistrons tout devis ou toute facture en PDF propre depuis le navigateur
 - Exportons le livre et les documents en **CSV** pour n'importe quel tableur, et exportons ou importons une **sauvegarde JSON** de tout
-- **Importons le CSV de Reçu en tableau** comme écritures de charges : les en-têtes du tableau sont lus en français, en anglais ou en espagnol, la ligne de totaux est ignorée, et chaque ligne de reçu arrive comme une écriture de sortie à son total, avec ses deux colonnes de taxe gardées ensemble comme part de taxe, dans la devise de base, sur le compte de charges que sa catégorie désigne
+- **Importons le CSV de Reçu en tableau** comme écritures de charges : les en-têtes du tableau sont lus en français, en anglais ou en espagnol, la ligne de totaux est ignorée, et chaque ligne de reçu arrive comme une écriture de sortie à son total, avec ses deux colonnes de taxe conservées comme part de taxe, dans la devise nommée sur la ligne, ou dans la devise de base lorsque la ligne n'en nomme aucune, et importer le même tableau deux fois n'ajoute rien la deuxième fois
 - **La réimportation d'un mois n'ajoute que les nouveaux reçus** : une ligne qui correspond déjà à une écriture par la date, le montant, la part de taxe, le magasin et la note est ignorée, donc le même mois peut revenir après l'ajout de reçus et seules les nouvelles lignes arrivent
 - Ouvrons le kit pour la première fois et trouvons une **entreprise de démonstration fictive déjà chargée**, clairement marquée comme données de démonstration, pour que chaque vue montre de vrais chiffres avant le premier dossier ; un clic l'efface et elle ne revient jamais
 
@@ -70,7 +70,7 @@ L'interface porte un **sélecteur de 76 langues** : l'anglais est la source, le 
 
 Il n'y a ni compte ni serveur. Tout est stocké uniquement dans le stockage local du navigateur, sur l'appareil où il est utilisé. Rien n'est envoyé nulle part. Exportez une sauvegarde régulièrement, et importez-la sur un autre appareil chaque fois que nécessaire.
 
-Multi-devise (USD, EUR, GBP, MXN, CHF, AUD) avec un tableau de taux et des taux de taxe que nous fixons nous-mêmes, nous définissons nos propres chiffres, si bien que le kit fonctionne où que nous travaillions.
+Multi-devise (USD, EUR, GBP, CAD, MXN, CHF, AUD) avec un tableau de taux et des taux de taxe que nous fixons nous-mêmes, nous définissons nos propres chiffres, si bien que le kit fonctionne où que nous travaillions.
 
 ## L'utiliser
 

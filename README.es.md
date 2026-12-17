@@ -38,7 +38,7 @@ Con esta herramienta, nosotros:
 - Trabajamos en **varias monedas** con una tabla de tipos que fijamos nosotros mismos: cada documento y asiento guarda su propia moneda, y cada total que mezcla monedas se convierte con nuestros tipos
 - Imprimimos o guardamos cualquier presupuesto o factura como un PDF limpio desde el navegador
 - Exportamos el libro y los documentos como **CSV** para cualquier hoja de cálculo, y exportamos o importamos una **copia de seguridad JSON** de todo
-- **Importamos el CSV de Recibo a hoja** como asientos de gasto: los encabezados de la hoja se leen en español, inglés o francés, la fila de totales se omite, y cada fila de recibo llega como un asiento de salida por su total, con sus dos columnas de impuesto conservadas juntas como parte de impuesto, en la moneda base, en la cuenta de gasto que su categoría indica
+- **Importamos el CSV de Recibo a hoja** como asientos de gasto: los encabezados de la hoja se leen en español, inglés o francés, la fila de totales se omite, y cada fila de recibo llega como un asiento de salida por su total, con sus dos columnas de impuesto conservadas como parte de impuesto, en la moneda nombrada en la fila, o en la moneda base cuando la fila no nombra ninguna, y importar la misma hoja dos veces no añade nada la segunda vez
 - **Reimportar un mes solo agrega los recibos nuevos**: una fila que ya coincide con un asiento por fecha, monto, parte de impuesto, tienda y nota se omite, así el mismo mes puede volver tras agregar recibos y solo llegan las filas nuevas
 - Abrimos el kit por primera vez y encontramos un **negocio de demostración ficticio ya cargado**, marcado claramente como datos de demostración, para que cada vista muestre cifras reales antes del primer registro; un clic lo borra y nunca vuelve
 
@@ -70,7 +70,7 @@ La interfaz lleva un **selector de 76 idiomas**: el inglés es la fuente, el fra
 
 No hay cuenta ni servidor. Todo se guarda solo en el almacenamiento local del navegador, en el dispositivo donde se usa. Nada se envía a ninguna parte. Exporta una copia de seguridad con regularidad, e impórtala en otro dispositivo cuando lo necesites.
 
-Multimoneda (USD, EUR, GBP, MXN, CHF, AUD) con una tabla de tipos y tasas de impuesto que fijamos nosotros mismos, definimos nuestras propias cifras, así que el kit funciona dondequiera que trabajemos.
+Multimoneda (USD, EUR, GBP, CAD, MXN, CHF, AUD) con una tabla de tipos y tasas de impuesto que fijamos nosotros mismos, definimos nuestras propias cifras, así que el kit funciona dondequiera que trabajemos.
 
 ## Cómo usarla
 
