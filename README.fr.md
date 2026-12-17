@@ -39,6 +39,7 @@ Avec cet outil, nous :
 - Imprimons ou enregistrons tout devis ou toute facture en PDF propre depuis le navigateur
 - Exportons le livre et les documents en **CSV** pour n'importe quel tableur, et exportons ou importons une **sauvegarde JSON** de tout
 - **Importons le CSV de Reçu en tableau** comme écritures de charges : les en-têtes du tableau sont lus en français, en anglais ou en espagnol, la ligne de totaux est ignorée, et chaque ligne de reçu arrive comme une écriture de sortie à son total, avec ses deux colonnes de taxe gardées ensemble comme part de taxe, dans la devise de base, sur le compte de charges que sa catégorie désigne
+- **La réimportation d'un mois n'ajoute que les nouveaux reçus** : une ligne qui correspond déjà à une écriture par la date, le montant, la part de taxe, le magasin et la note est ignorée, donc le même mois peut revenir après l'ajout de reçus et seules les nouvelles lignes arrivent
 - Ouvrons le kit pour la première fois et trouvons une **entreprise de démonstration fictive déjà chargée**, clairement marquée comme données de démonstration, pour que chaque vue montre de vrais chiffres avant le premier dossier ; un clic l'efface et elle ne revient jamais
 
 ## Pour qui nous l'avons construit
