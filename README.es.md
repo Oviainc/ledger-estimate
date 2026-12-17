@@ -38,6 +38,7 @@ Con esta herramienta, nosotros:
 - Trabajamos en **varias monedas** con una tabla de tipos que fijamos nosotros mismos: cada documento y asiento guarda su propia moneda, y cada total que mezcla monedas se convierte con nuestros tipos
 - Imprimimos o guardamos cualquier presupuesto o factura como un PDF limpio desde el navegador
 - Exportamos el libro y los documentos como **CSV** para cualquier hoja de cálculo, y exportamos o importamos una **copia de seguridad JSON** de todo
+- **Importamos el CSV de Recibo a hoja** como asientos de gasto: los encabezados de la hoja se leen en español, inglés o francés, la fila de totales se omite, y cada fila de recibo llega como un asiento de salida por su total, con sus dos columnas de impuesto conservadas juntas como parte de impuesto, en la moneda base, en la cuenta de gasto que su categoría indica
 - Abrimos el kit por primera vez y encontramos un **negocio de demostración ficticio ya cargado**, marcado claramente como datos de demostración, para que cada vista muestre cifras reales antes del primer registro; un clic lo borra y nunca vuelve
 
 ## Para quién lo construimos

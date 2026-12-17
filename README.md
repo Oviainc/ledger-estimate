@@ -38,6 +38,7 @@ With this tool, we:
 - Work in **several currencies** with a rate table we set ourselves: each document and entry keeps its own currency, and every total that mixes currencies is converted with our rates
 - Print or save any estimate or invoice as a clean PDF from the browser
 - Export the ledger and the documents as **CSV** for any spreadsheet, and export or import a **JSON backup** of everything
+- **Import the Receipt to Sheet CSV** as expense entries: the sheet headings are read in English, French or Spanish, the totals row is skipped, and each receipt row lands as one money-out entry at its total, with its two tax columns kept together as the tax portion, in the base currency, against the expense account its category points to
 - Open the kit for the first time and find a **fictional demo business already loaded**, plainly labelled as demo data, so every view shows real numbers before the first record exists; one click clears it and it never returns
 
 ## Who we built it for
